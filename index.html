@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Fazer Alguem Sentir Saudade de Voce em 7 Dias</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #C0392B;
+    --rose-light: #E74C3C;
+    --rose-dark: #7B241C;
+    --rose-pale: #FDEDEC;
+    --onyx: #0D0D0D;
+    --charcoal: #1C1C1C;
+    --cream: #FDF9F7;
+    --gold: #C9A84C;
+    --white: #ffffff;
+    --gray: #666666;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--onyx);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 40px,
+      rgba(192,57,43,0.03) 40px,
+      rgba(192,57,43,0.03) 41px
+    );
+  }
+
+  .hero-top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--rose);
+  }
+
+  .hero-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--rose);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-ghost {
+    position: absolute;
+    font-size: 420px;
+    color: rgba(192,57,43,0.04);
+    line-height: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 7vw, 78px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 16px;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero h1 span {
+    color: var(--rose);
+    font-style: italic;
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: rgba(255,255,255,0.6);
+    max-width: 580px;
+    line-height: 1.7;
+    margin: 0 auto 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.7s forwards;
+  }
+
+  .hero-divider::before,
+  .hero-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(192,57,43,0.4);
+    max-width: 100px;
+  }
+
+  .hero-divider span {
+    color: var(--rose);
+    font-size: 18px;
+  }
+
+  .cta-main {
+    display: inline-block;
+    background: var(--rose);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 20px 52px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.9s forwards;
+  }
+
+  .cta-main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.12);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .cta-main:hover::after { transform: translateX(0); }
+  .cta-main:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(192,57,43,0.4); }
+
+  .hero-price {
+    margin-top: 20px;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  .hero-price strong {
+    color: var(--gold);
+    font-size: 22px;
+  }
+
+  /* BADGES */
+  .badges {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1.1s forwards;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(192,57,43,0.3);
+    color: rgba(255,255,255,0.7);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 18px;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 24px; }
+
+  .container { max-width: 780px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--rose);
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--onyx);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .section-title em { color: var(--rose); font-style: italic; }
+
+  .divider-rose {
+    width: 60px;
+    height: 2px;
+    background: var(--rose);
+    margin: 0 auto 40px;
+  }
+
+  /* PROBLEM */
+  .problem { background: var(--white); }
+
+  .problem-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #444;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .problem-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .problem-card {
+    background: var(--rose-pale);
+    border-left: 3px solid var(--rose);
+    padding: 24px;
+  }
+
+  .problem-card .icon { font-size: 24px; margin-bottom: 12px; }
+  .problem-card h4 { font-size: 15px; font-weight: 600; color: var(--rose-dark); margin-bottom: 8px; }
+  .problem-card p { font-size: 13px; color: #666; line-height: 1.6; }
+
+  /* SOLUTION */
+  .solution { background: var(--onyx); }
+
+  .solution .section-title { color: var(--white); }
+
+  .solution-lead {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* DAYS */
+  .days { background: var(--cream); }
+
+  .day-list { display: flex; flex-direction: column; gap: 16px; }
+
+  .day-item {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 20px;
+    background: var(--white);
+    padding: 24px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+    align-items: start;
+  }
+
+  .day-item:hover {
+    border-color: var(--rose);
+    transform: translateX(4px);
+  }
+
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: #F5DEDE;
+    line-height: 1;
+  }
+
+  .day-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--onyx);
+    margin-bottom: 4px;
+  }
+
+  .day-content .day-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--rose);
+    margin-bottom: 8px;
+  }
+
+  .day-content p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.65;
+  }
+
+  /* FOR WHOM */
+  .for-whom { background: var(--white); }
+
+  .for-whom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .for-whom-card {
+    background: var(--cream);
+    padding: 28px 20px;
+    text-align: center;
+    border-top: 3px solid var(--rose);
+  }
+
+  .for-whom-card .emoji { font-size: 32px; margin-bottom: 12px; }
+  .for-whom-card p { font-size: 14px; color: #555; line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--rose-pale); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .testi-card {
+    background: var(--white);
+    padding: 28px;
+    position: relative;
+  }
+
+  .testi-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--rose);
+    opacity: 0.15;
+    position: absolute;
+    top: 8px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .testi-card p {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .testi-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--rose-dark);
+  }
+
+  .testi-stars { color: var(--rose); font-size: 13px; margin-bottom: 8px; }
+
+  /* OFFER */
+  .offer {
+    background: var(--onyx);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .offer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 40px,
+      rgba(192,57,43,0.04) 40px,
+      rgba(192,57,43,0.04) 41px
+    );
+  }
+
+  .offer-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(192,57,43,0.3);
+    padding: 60px 40px;
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .offer-box::before,
+  .offer-box::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+  }
+
+  .offer-box::before {
+    top: -1px; left: -1px;
+    border-top: 2px solid var(--rose);
+    border-left: 2px solid var(--rose);
+  }
+
+  .offer-box::after {
+    bottom: -1px; right: -1px;
+    border-bottom: 2px solid var(--rose);
+    border-right: 2px solid var(--rose);
+  }
+
+  .offer-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--rose);
+    margin-bottom: 24px;
+  }
+
+  .offer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .offer-title em { color: var(--rose); font-style: italic; }
+
+  .offer-from {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .offer-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .offer-price span {
+    font-size: 28px;
+    vertical-align: top;
+    margin-top: 12px;
+    display: inline-block;
+    color: var(--rose);
+  }
+
+  .offer-installment {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 36px;
+  }
+
+  .offer-includes {
+    text-align: left;
+    margin-bottom: 36px;
+  }
+
+  .offer-includes li {
+    list-style: none;
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .offer-includes li::before {
+    content: '✓';
+    color: var(--rose);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .cta-offer {
+    display: block;
+    background: var(--rose);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 22px 40px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 16px;
+  }
+
+  .cta-offer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(192,57,43,0.5);
+  }
+
+  .offer-guarantee {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 16px;
+  }
+
+  /* FAQ */
+  .faq { background: var(--cream); }
+
+  .faq-list { margin-top: 40px; }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(192,57,43,0.15);
+    padding: 24px 0;
+  }
+
+  .faq-item h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--onyx);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .faq-item h4::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--rose);
+    flex-shrink: 0;
+    transform: rotate(45deg);
+  }
+
+  .faq-item p { font-size: 14px; color: var(--gray); line-height: 1.7; padding-left: 16px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--onyx);
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 2px solid var(--rose);
+  }
+
+  footer p { font-size: 12px; color: rgba(255,255,255,0.3); line-height: 1.8; }
+
+  /* STICKY CTA */
+  .sticky-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--rose);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    flex-wrap: wrap;
+  }
+
+  .sticky-cta.visible { transform: translateY(0); }
+
+  .sticky-cta span { color: rgba(255,255,255,0.9); font-size: 15px; font-weight: 500; }
+
+  .sticky-cta a {
+    background: var(--white);
+    color: var(--rose);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 28px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+  }
+
+  .sticky-cta a:hover { opacity: 0.9; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .day-item { grid-template-columns: 48px 1fr; gap: 12px; }
+    .offer-box { padding: 40px 24px; }
+    .offer-price { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <span>Guia Completo — 7 Dias para Despertar Saudade</span>
+  <a href="#oferta">Quero por R$ 47 →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-top-bar"></div>
+  <div class="hero-ghost">♥</div>
+
+  <p class="hero-tag">GUIA PREMIUM  •  2026  •  PSICOLOGIA APLICADA</p>
+
+  <h1>
+    Como Fazer Alguem<br>Sentir
+    <span>Saudade de Voce</span>
+    em 7 Dias
+  </h1>
+
+  <p class="hero-sub">
+    O metodo baseado em neurociencia e psicologia comportamental para despertar desejo genuino — sem perseguir, sem suplicar, sem perder sua dignidade.
+  </p>
+
+  <div class="hero-divider"><span>♥</span></div>
+
+  <a href="#oferta" class="cta-main">QUERO DESPERTAR SAUDADE AGORA</a>
+
+  <p class="hero-price">apenas <strong>R$ 47</strong> — acesso imediato</p>
+
+  <div class="badges">
+    <div class="badge">✓ Acesso imediato</div>
+    <div class="badge">✓ Sem experiencia necessaria</div>
+    <div class="badge">✓ Baseado em psicologia real</div>
+    <div class="badge">✓ Funciona para qualquer pessoa</div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problem">
+  <div class="container">
+    <p class="section-tag">VOCE SE IDENTIFICA COM ISSO?</p>
+    <h2 class="section-title">Voce ja fez tudo certo<br>e mesmo assim <em>ela sumiu</em></h2>
+    <div class="divider-rose"></div>
+
+    <p class="problem-text">
+      Voce foi atencioso, presente, honesto. E ainda assim a distancia foi crescendo. A sensacao e de que quanto mais voce tenta, mais a pessoa se afasta. Isso tem uma explicacao cientifica — e uma solucao.
+    </p>
+
+    <div class="problem-cards">
+      <div class="problem-card">
+        <div class="icon">📱</div>
+        <h4>Mensagens sem resposta</h4>
+        <p>Voce manda, espera, relê a conversa. O silencio dói mais do que qualquer resposta negativa.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">💭</div>
+        <h4>Pensamentos em loop</h4>
+        <p>Voce fica repassando o que deu errado, o que podia ter feito diferente, o que vai fazer agora.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">😔</div>
+        <h4>Sensacao de perda de controle</h4>
+        <p>Voce nao sabe o que fazer, o que dizer, se deve agir ou esperar. A incerteza paralisa.</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🔄</div>
+        <h4>Ciclo que nao termina</h4>
+        <p>Voce tenta se afastar, cede, manda mensagem, se arrepende. O ciclo se repete todo dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCAO -->
+<section class="solution">
+  <div class="container">
+    <p class="section-tag" style="color:var(--rose)">A VIRADA</p>
+    <h2 class="section-title">Saudade nao e sorte.<br>E <em>neurociencia</em>.</h2>
+    <div class="divider-rose"></div>
+
+    <p class="solution-lead">
+      "O cerebro humano nao sente saudade do passado — ele sente saudade do que imagina estar perdendo no presente. E isso pode ser despertado com precisao."
+    </p>
+
+    <p style="color:rgba(255,255,255,0.6); font-size:16px; line-height:1.8; text-align:center; margin-bottom:24px;">
+      Estudos de neurociencia mostram que a ausencia estrategica ativa o sistema de recompensa cerebral — o mesmo sistema que cria desejo por coisas escassas e valiosas. Quando voce some do radar de alguem de forma calculada, o cerebro dessa pessoa começa a processar sua ausencia como uma perda. E perda gera desejo.
+    </p>
+
+    <p style="color:rgba(255,255,255,0.6); font-size:16px; line-height:1.8; text-align:center;">
+      Este guia traduz esse conhecimento em 7 dias de acoes praticas que qualquer pessoa pode seguir — independentemente da situacao atual do relacionamento.
+    </p>
+  </div>
+</section>
+
+<!-- OS 7 DIAS -->
+<section class="days">
+  <div class="container">
+    <p class="section-tag">O QUE VOCE VAI APRENDER</p>
+    <h2 class="section-title">O Plano dos <em>7 Dias</em></h2>
+    <div class="divider-rose"></div>
+
+    <div class="day-list">
+      <div class="day-item">
+        <div class="day-num">01</div>
+        <div class="day-content">
+          <p class="day-label">DIA 1</p>
+          <h4>O Poder do Silencio Estrategico</h4>
+          <p>Por que sumir e mais poderoso do que qualquer mensagem. Como usar o silencio como linguagem — e nao como raiva.</p>
+        </div>
+      </div>
+      <div class="day-item">
+        <div class="day-num">02</div>
+        <div class="day-content">
+          <p class="day-label">DIA 2</p>
+          <h4>Reconstrua Sua Versao Mais Atraente</h4>
+          <p>Os tres pilares que tornam qualquer pessoa irresistivel — e como ativa-los em 24 horas.</p>
+        </div>
+      </div>
+      <div class="day-item">
+        <div class="day-num">03</div>
+        <div class="day-content">
+          <p class="day-label">DIA 3</p>
+          <h4>O Gatilho da Curiosidade</h4>
+          <p>Como plantar perguntas na mente dela sem dizer uma palavra. O principio da lacuna cognitiva aplicado ao amor.</p>
+        </div>
+      </div>
+      <div class="day-item">
+        <div class="day-num">04</div>
+        <div class="day-content">
+          <p class="day-label">DIA 4</p>
+          <h4>O Primeiro Contato Calculado</h4>
+          <p>O timing perfeito, a mensagem ideal e o tom certo para reabrir a porta sem parecer ansioso.</p>
+        </div>
+      </div>
+      <div class="day-item">
+        <div class="day-num">05</div>
+        <div class="day-content">
+          <p class="day-label">DIA 5</p>
+          <h4>Reacendendo a Conexao Emocional</h4>
+          <p>Como usar a memoria afetiva para criar contraste com o presente — e despertar saudade genuina.</p>
+        </div>
+      </div>
+      <div class="day-item">
+        <div class="day-num">06</div>
+        <div class="day-content">
+          <p class="day-label">DIA 6</p>
+          <h4>O Gatilho da Escassez e do Valor</h4>
+          <p>Como se tornar alguem que parece escasso e valioso — sem fingir nada, sem jogos vazios.</p>
+        </div>
+      </div>
+      <div class="day-item">
+        <div class="day-num">07</div>
+        <div class="day-content">
+          <p class="day-label">DIA 7</p>
+          <h4>O Momento da Verdade</h4>
+          <p>Como propor o proximo passo com confianca — e como aceitar qualquer resultado com maturidade.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="for-whom">
+  <div class="container">
+    <p class="section-tag">ESTE GUIA E PARA VOCE SE...</p>
+    <h2 class="section-title">Reconhece <em>alguma</em> dessas situacoes?</h2>
+    <div class="divider-rose"></div>
+
+    <div class="for-whom-grid">
+      <div class="for-whom-card">
+        <div class="emoji">💔</div>
+        <p>Passou por um termino e quer reconquistar alguem que ainda importa para voce</p>
+      </div>
+      <div class="for-whom-card">
+        <div class="emoji">📵</div>
+        <p>A pessoa que voce gosta foi esfriando e voce nao sabe como reacender o interesse</p>
+      </div>
+      <div class="for-whom-card">
+        <div class="emoji">🪞</div>
+        <p>Quer se tornar alguem mais atraente e inesquecivel para as pessoas ao seu redor</p>
+      </div>
+      <div class="for-whom-card">
+        <div class="emoji">🧠</div>
+        <p>Quer entender como o desejo e a atracao funcionam de verdade — sem ilusoes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials">
+  <div class="container">
+    <p class="section-tag">O QUE ESTAO DIZENDO</p>
+    <h2 class="section-title">Resultados <em>reais</em></h2>
+    <div class="divider-rose"></div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>No quarto dia ele me mandou mensagem perguntando como eu estava. Nao acreditei. O silencio estrategico funcionou exatamente como descrito.</p>
+        <div class="testi-name">Ana L., 28 anos — Sao Paulo</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>O que mais me surpreendeu foi perceber o quanto eu estava sabotando tudo com mensagens em excesso. Esse guia mudou minha perspectiva completamente.</p>
+        <div class="testi-name">Marcos R., 34 anos — Rio de Janeiro</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>Independente de reconquistar ou nao, me tornei uma versao muito melhor de mim mesma em uma semana. Isso ja valeu cada centavo.</p>
+        <div class="testi-name">Camila F., 31 anos — Belo Horizonte</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="offer" id="oferta">
+  <div class="container">
+    <div class="offer-box">
+      <p class="offer-tag">OFERTA ESPECIAL  •  ACESSO IMEDIATO</p>
+      <h3 class="offer-title">Como Fazer Alguem Sentir<br><em>Saudade de Voce</em> em 7 Dias</h3>
+
+      <p class="offer-from">De R$ 97,00</p>
+      <div class="offer-price"><span>R$</span> 47</div>
+      <p class="offer-installment">pagamento unico — acesso vitalicio</p>
+
+      <ul class="offer-includes">
+        <li>Guia completo com 7 dias detalhados</li>
+        <li>Acoes praticas para cada dia</li>
+        <li>Insight do dia + Erro a evitar</li>
+        <li>Fundamentos de psicologia e neurociencia</li>
+        <li>Acesso imediato apos o pagamento</li>
+        <li>Leitura no celular, tablet ou computador</li>
+      </ul>
+
+      <a href="https://go.hotmart.com/O105121333D" class="cta-offer">QUERO ACESSO IMEDIATO POR R$ 47</a>
+
+      <p style="font-size:13px; color:rgba(255,255,255,0.5); margin-top:12px;">
+        🔒 Pagamento 100% seguro via Hotmart
+      </p>
+
+      <p class="offer-guarantee">
+        Se em 7 dias voce nao sentir nenhuma diferenca na sua situacao, entre em contato e analisamos seu caso.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <p class="section-tag">DUVIDAS FREQUENTES</p>
+    <h2 class="section-title">Perguntas <em>e respostas</em></h2>
+    <div class="divider-rose"></div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <h4>Isso funciona mesmo se a pessoa ja disse que nao quer mais?</h4>
+        <p>Sim — desde que tenha havido uma conexao genuina entre voces. Este guia nao cria sentimentos do zero, mas revela e amplifica o que ja existe de forma latente. Muitas pessoas que disseram "nao quero mais" estavam reagindo ao momento, nao ao relacionamento como um todo.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Quanto tempo leva para ver resultados?</h4>
+        <p>O metodo foi estruturado para 7 dias, mas os primeiros sinais geralmente aparecem entre o terceiro e o quinto dia — quando o silencio estrategico começa a produzir efeito e a curiosidade e despertada.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Isso e manipulacao?</h4>
+        <p>Nao. Manipulacao e criar sentimentos falsos atraves de enganacao. Este guia ensina voce a se tornar genuinamente mais atraente, a se comunicar com mais inteligencia emocional e a criar espaco para que sentimentos reais apareçam — sem fingir nada.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Funciona para homens e mulheres?</h4>
+        <p>Sim. Os principios de neurociencia e psicologia da atracao descritos neste guia funcionam independentemente do genero ou da orientacao sexual.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Como recebo o guia apos a compra?</h4>
+        <p>Imediatamente apos a confirmacao do pagamento, voce recebe o acesso por email. O guia pode ser lido diretamente no celular, tablet ou computador — sem necessidade de impressao.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    Guia Premium 2026 — Como Fazer Alguem Sentir Saudade de Voce em 7 Dias<br>
+    Todos os direitos reservados  •  Conteudo para fins educacionais
+  </p>
+</footer>
+
+<script>
+  const sticky = document.getElementById('stickyCta');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) sticky.classList.add('visible');
+    else sticky.classList.remove('visible');
+  });
+</script>
+
+</body>
+</html>
